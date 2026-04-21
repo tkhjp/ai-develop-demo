@@ -1,0 +1,34 @@
+{
+  "name": "agent-skills-mock-repo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PoC mock repository demonstrating GitHub Copilot Agent Skills, custom agents, hooks, and guardrails.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "hooks:dry-run": "bash examples/run-hook-fixtures.sh",
+    "policy:classify": "tsx scripts/classify-diff.ts",
+    "policy:check-paths": "tsx scripts/check-protected-paths.ts",
+    "policy:scan-secrets": "tsx scripts/scan-secrets.ts",
+    "policy:check": "npm run policy:classify && npm run policy:check-paths && npm run policy:scan-secrets"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "minimatch": "^10.0.1",
+    "yaml": "^2.5.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^1.6.0"
+  }
+}
