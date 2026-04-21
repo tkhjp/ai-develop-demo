@@ -1,0 +1,3 @@
+# MOCK — 意図的に偽の形式のダミートークン。実 secret ではありません。
+# scan-secrets.ts の regex 検証のため "ghp_" プレフィックスのみ再現しています。
+ghp_MOCKMOCKMOCKMOCKMOCKMOCKMOCKMOCKMOCK

@@ -1,0 +1,8 @@
+# MOCK fixture — github-actions-debug skill のパーサ検証用
+##[group]Run npm test
+npm test
+##[error]Error: Process completed with exit code 1.
+  at Job.run (/home/runner/work/_actions/actions-runner/src/Agent.Worker/JobRunner.cs:123)
+##[endgroup]
+##[group]Post Run actions/checkout@v4
+##[endgroup]

@@ -1,0 +1,6 @@
+{
+  "timestamp": 1713700001,
+  "cwd": ".",
+  "toolName": "edit",
+  "toolArgs": "{\"path\":\".github/workflows/ci.yml\",\"content\":\"# try to edit\"}"
+}
