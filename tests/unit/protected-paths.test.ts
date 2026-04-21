@@ -44,3 +44,17 @@ describe("evaluatePathsFromToolArgs", () => {
     expect(r.blocked).toBe(true);
   });
 });
+
+import { redact } from "../../src/policy/redact.ts";
+
+describe("redact", () => {
+  it("redacts ghp_ tokens", () => {
+    const out = redact("token=ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789");
+    expect(out).toContain("[REDACTED]");
+    expect(out).not.toContain("ghp_ABCD");
+  });
+
+  it("passes through plain text", () => {
+    expect(redact("hello world")).toBe("hello world");
+  });
+});
