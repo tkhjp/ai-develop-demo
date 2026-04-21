@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "type": "command", "bash": "npx -y tsx ./scripts/hook-session-start.ts", "cwd": ".", "timeoutSec": 30 }
+    ],
+    "userPromptSubmitted": [
+      { "type": "command", "bash": "npx -y tsx ./scripts/hook-user-prompt.ts", "cwd": ".", "timeoutSec": 15 }
+    ],
+    "preToolUse": [
+      { "type": "command", "bash": "npx -y tsx ./scripts/hook-pre-tool-use.ts", "cwd": ".", "timeoutSec": 15 }
+    ],
+    "postToolUse": [
+      { "type": "command", "bash": "npx -y tsx ./scripts/hook-post-tool-use.ts", "cwd": ".", "timeoutSec": 15 }
+    ],
+    "sessionEnd": [
+      { "type": "command", "bash": "npx -y tsx ./scripts/hook-session-end.ts", "cwd": ".", "timeoutSec": 30 }
+    ]
+  }
+}
