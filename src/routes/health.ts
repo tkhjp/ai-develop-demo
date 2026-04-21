@@ -1,3 +1,6 @@
-/** MOCK — stub to be replaced in Task 28 */
+/** MOCK — PoC用のモックルート。実運用では使用しないでください。 */
 import type { FastifyInstance } from "fastify";
-export async function healthRoute(_fastify: FastifyInstance): Promise<void> {}
+
+export async function healthRoute(fastify: FastifyInstance): Promise<void> {
+  fastify.get("/health", async () => ({ status: "ok" }));
+}
