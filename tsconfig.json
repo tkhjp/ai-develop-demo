@@ -10,7 +10,8 @@
     "outDir": "dist",
     "rootDir": ".",
     "skipLibCheck": true,
-    "allowImportingTsExtensions": false,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "isolatedModules": true,
     "types": ["node"]
   },
