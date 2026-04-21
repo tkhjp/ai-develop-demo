@@ -1,0 +1,16 @@
+# 初期ルール例。プロジェクトに合わせて調整してください。
+# 変更クラスごとの必要レビューを定義。実際の強制は GitHub rulesets 側で行う。
+version: 1
+requirements:
+  normal:
+    code_owner_required: false
+    min_reviewers: 1
+  sensitive:
+    code_owner_required: true
+    min_reviewers: 1
+  approval-required:
+    code_owner_required: true
+    min_reviewers: 2
+    required_checks:
+      - "ci"
+      - "policy-check"

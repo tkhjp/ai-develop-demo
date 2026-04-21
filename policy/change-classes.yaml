@@ -1,0 +1,22 @@
+# 初期ルール例。プロジェクトに合わせて調整してください。
+# diff を normal / sensitive / approval-required に分類します。
+version: 1
+classes:
+  - name: normal
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "docs/**"
+  - name: sensitive
+    paths:
+      - ".github/instructions/**"
+      - "specs/**"
+      - ".github/copilot-instructions.md"
+  - name: approval-required
+    paths:
+      - ".github/workflows/**"
+      - ".github/agents/**"
+      - ".github/hooks/**"
+      - "policy/**"
+      - "infra/prod/**"
+      - "CODEOWNERS"

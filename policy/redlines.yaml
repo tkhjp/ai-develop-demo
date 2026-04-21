@@ -1,0 +1,24 @@
+# 初期ルール例。プロジェクトに合わせて調整してください。
+# hooks と CI scripts の両方がこのファイルを読み、deny 判定に使います。
+version: 1
+protected_paths:
+  - ".github/workflows/**"
+  - ".github/agents/**"
+  - ".github/hooks/**"
+  - "policy/**"
+  - "infra/prod/**"
+  - "CODEOWNERS"
+dangerous_commands:
+  - pattern: "rm\\s+-rf\\s+/"
+    reason: "破壊的なルート削除は禁止"
+  - pattern: "git\\s+push\\s+.*--force"
+    reason: "強制 push は禁止（rulesets で最終的に遮断される）"
+  - pattern: "git\\s+commit\\s+.*--no-verify"
+    reason: "pre-commit hook のバイパスは禁止"
+  - pattern: "kubectl\\s+apply\\s+.*prod"
+    reason: "本番への直接操作は禁止"
+sensitive_reads:
+  - ".env"
+  - ".env.*"
+  - "**/*.pem"
+  - "secrets/**"

@@ -1,0 +1,15 @@
+# 初期ルール例。プロジェクトに合わせて調整してください。
+# 実際の environment 設定 (reviewer / secret) は GitHub UI で行う (docs/governance.md 参照).
+version: 1
+environments:
+  staging:
+    required_reviewers: []
+    protected_secrets:
+      - "STAGING_DEPLOY_KEY"
+  production:
+    required_reviewers:
+      - "@OWNER"
+    protected_secrets:
+      - "PROD_DEPLOY_KEY"
+      - "PROD_DATABASE_URL"
+    prevent_self_review: true
