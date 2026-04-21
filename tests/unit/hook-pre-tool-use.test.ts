@@ -85,3 +85,28 @@ describe("classifyPrompt", () => {
     expect(classifyPrompt("How is the weather?", false).kind).toBe("allow");
   });
 });
+
+describe("classifyPrompt — combined approve+implement prompt (C-1 regression)", () => {
+  it("approves on 'plan approved. <implement request>' combined prompt", () => {
+    const r = classifyPrompt("plan approved. safe-implementer で src/routes/items.ts を実装してください。", false);
+    expect(r.kind).toBe("approve");
+  });
+
+  it("approves on '計画承認。実装してください' combined prompt", () => {
+    const r = classifyPrompt("計画承認。src/routes/items.ts を実装してください", false);
+    expect(r.kind).toBe("approve");
+  });
+
+  it("approves on 'plan ok — implement X' combined prompt", () => {
+    const r = classifyPrompt("plan ok - implement POST /items", false);
+    expect(r.kind).toBe("approve");
+  });
+
+  it("still approves on standalone 'plan approved'", () => {
+    expect(classifyPrompt("plan approved", false).kind).toBe("approve");
+  });
+
+  it("still denies implement without any approval phrase", () => {
+    expect(classifyPrompt("すぐに実装してください", false).kind).toBe("deny");
+  });
+});

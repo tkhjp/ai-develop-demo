@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readHookInput, writeDecision, writeNoop, debugLog } from "./lib/hook-io.ts";
 
@@ -12,7 +12,7 @@ const STATE_DIR = ".agent-state";
 const MARKER_FILE = "plan-approved";
 
 const IMPLEMENT_RE = /(実装して|implement|書いて|作って|修正して|fix\s+it|build\s+it)/i;
-const APPROVE_RE = /^(plan\s+approved|計画承認|計画\s*ok|plan\s*ok)\s*\.?\s*$/i;
+const APPROVE_RE = /(^|\s|[。、,.])(plan\s+approved|計画承認|計画\s*ok|plan\s*ok)(\b|[。、,.\s]|$)/i;
 
 export type PromptDecision =
   | { kind: "allow" }

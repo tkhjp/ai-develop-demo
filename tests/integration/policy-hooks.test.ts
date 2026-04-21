@@ -81,6 +81,13 @@ describe("userPromptSubmitted hook", () => {
     expect(out.permissionDecision).toBe("allow");
     expect(existsSync(join(STATE_DIR, "plan-approved"))).toBe(true);
   });
+
+  it("approves on combined 'plan approved. <implement>' prompt (C-1 regression)", async () => {
+    const r = await runHook("scripts/hook-user-prompt.ts", loadFixture("user-prompt.combined-approve-implement.input.json"));
+    const out = JSON.parse(r.stdout);
+    expect(out.permissionDecision).toBe("allow");
+    expect(existsSync(join(STATE_DIR, "plan-approved"))).toBe(true);
+  });
 });
 
 describe("postToolUse hook", () => {

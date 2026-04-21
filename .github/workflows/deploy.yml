@@ -26,7 +26,12 @@ jobs:
           echo "=============================================="
 
       - name: Verify env secret is bound (mock)
-        run: echo "DEPLOY_KEY_BOUND=${{ secrets.DEPLOY_KEY != '' }}"
+        run: |
+          if [ "${{ inputs.target }}" = "production" ]; then
+            echo "PROD_DEPLOY_KEY_BOUND=${{ secrets.PROD_DEPLOY_KEY != '' }}"
+          else
+            echo "STAGING_DEPLOY_KEY_BOUND=${{ secrets.STAGING_DEPLOY_KEY != '' }}"
+          fi
 
       - name: Mock deploy step
         run: echo "Would deploy target=${{ inputs.target }} here."

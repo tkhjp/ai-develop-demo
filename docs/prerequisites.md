@@ -23,8 +23,10 @@
 
 1. `CODEOWNERS`, `README.md`, `policy/environments.yaml` の `@OWNER` を置き換え:
    ```bash
-   # macOS の例
-   grep -rl "@OWNER" . --include="*.md" --include="*.yaml" | xargs sed -i '' 's/@OWNER/@your-handle/g'
+   # macOS の例 (BSD sed):
+   grep -rl "@OWNER" . --include="*.md" --include="*.yaml" --include="CODEOWNERS" | xargs sed -i '' 's/@OWNER/@your-handle/g'
+   # Linux の例 (GNU sed):
+   # grep -rl "@OWNER" . --include="*.md" --include="*.yaml" --include="CODEOWNERS" | xargs sed -i 's/@OWNER/@your-handle/g'
    ```
 2. `.github/hooks/policy-hooks.json` が default branch (`main`) に入っていること。
 3. `docs/governance.md` の手順で rulesets / environments / secret scanning を設定。
