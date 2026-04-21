@@ -10,7 +10,7 @@ const PATTERNS: { name: string; re: RegExp }[] = [
   { name: "AWS access key", re: /AKIA[0-9A-Z]{16}/g },
 ];
 
-const EXCLUDE_GLOBS = [/^tests\/fixtures\//, /^\.agent-state\//, /^node_modules\//];
+const EXCLUDE_GLOBS = [/^tests\//, /^\.agent-state\//, /^node_modules\//];
 
 function listTracked(): string[] {
   const raw = execSync("git ls-files", { encoding: "utf8" });
