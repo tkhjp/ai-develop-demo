@@ -1,0 +1,32 @@
+# MOCK: このワークフローは PoC 用のモックです。実際のデプロイは行いません。
+# 実運用では各プロジェクトの deploy パイプラインに合わせて書き直してください。
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        description: デプロイ先環境
+        options: [staging, production]
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "MOCK DEPLOY NOTICE"
+        run: |
+          echo "=============================================="
+          echo " このワークフローは PoC 用のモックです。"
+          echo " 実際のデプロイは行いません。"
+          echo "=============================================="
+
+      - name: Verify env secret is bound (mock)
+        run: echo "DEPLOY_KEY_BOUND=${{ secrets.DEPLOY_KEY != '' }}"
+
+      - name: Mock deploy step
+        run: echo "Would deploy target=${{ inputs.target }} here."
