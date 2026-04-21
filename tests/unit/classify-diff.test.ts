@@ -45,3 +45,40 @@ describe("evaluatePaths", () => {
     expect(r.blocked).toBe(true);
   });
 });
+
+import { classifyPaths } from "../../scripts/lib/change-classifier.ts";
+import type { ChangeClasses } from "../../src/policy/types.ts";
+
+const classes: ChangeClasses = {
+  version: 1,
+  classes: [
+    { name: "normal", paths: ["src/**", "tests/**"] },
+    { name: "sensitive", paths: ["specs/**", ".github/instructions/**"] },
+    { name: "approval-required", paths: [".github/workflows/**", "policy/**"] },
+  ],
+};
+
+describe("classifyPaths", () => {
+  it("returns highest severity class among paths", () => {
+    const c = classifyPaths(
+      ["src/app.ts", ".github/workflows/ci.yml"],
+      classes,
+    );
+    expect(c).toBe("approval-required");
+  });
+
+  it("returns sensitive for specs only", () => {
+    const c = classifyPaths(["specs/feature.md"], classes);
+    expect(c).toBe("sensitive");
+  });
+
+  it("returns normal when only src", () => {
+    const c = classifyPaths(["src/routes/items.ts"], classes);
+    expect(c).toBe("normal");
+  });
+
+  it("returns normal for unknown paths (default)", () => {
+    const c = classifyPaths(["random.txt"], classes);
+    expect(c).toBe("normal");
+  });
+});
