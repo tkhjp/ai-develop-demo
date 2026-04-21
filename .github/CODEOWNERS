@@ -1,0 +1,16 @@
+# この設定は実動作します。@OWNER を実際の GitHub handle / team に置き換えてください。
+# 既定: リポジトリの所有者がレビュー対象
+*                    @OWNER
+
+# AI 制御層はオーナーが必須
+/.github/             @OWNER
+/.github/workflows/   @OWNER
+/.github/agents/      @OWNER
+/.github/hooks/       @OWNER
+/.github/skills/      @OWNER
+
+# ルール正本はオーナーが必須
+/policy/              @OWNER
+
+# 本番インフラ
+/infra/prod/          @OWNER
