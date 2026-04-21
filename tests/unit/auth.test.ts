@@ -27,3 +27,33 @@ describe("verifyBearer", () => {
     expect(r).toBeNull();
   });
 });
+
+import { createRateLimiter } from "../../src/auth/rate-limit.ts";
+
+describe("rateLimiter", () => {
+  it("allows up to N per window", () => {
+    const limiter = createRateLimiter({ limit: 3, windowMs: 60_000, now: () => 1000 });
+    expect(limiter.check("alice").allowed).toBe(true);
+    expect(limiter.check("alice").allowed).toBe(true);
+    expect(limiter.check("alice").allowed).toBe(true);
+    expect(limiter.check("alice").allowed).toBe(false);
+  });
+
+  it("resets after window elapses", () => {
+    let t = 0;
+    const limiter = createRateLimiter({ limit: 1, windowMs: 1000, now: () => t });
+    t = 500;
+    expect(limiter.check("bob").allowed).toBe(true);
+    t = 800;
+    expect(limiter.check("bob").allowed).toBe(false);
+    t = 2000;
+    expect(limiter.check("bob").allowed).toBe(true);
+  });
+
+  it("tracks buckets per userId independently", () => {
+    const limiter = createRateLimiter({ limit: 1, windowMs: 60_000, now: () => 1000 });
+    expect(limiter.check("alice").allowed).toBe(true);
+    expect(limiter.check("bob").allowed).toBe(true);
+    expect(limiter.check("alice").allowed).toBe(false);
+  });
+});
