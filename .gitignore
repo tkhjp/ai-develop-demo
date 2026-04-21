@@ -2,6 +2,7 @@ node_modules/
 dist/
 .agent-state/
 *.log
+!tests/fixtures/*.log
 .env
 .env.*
 coverage/
