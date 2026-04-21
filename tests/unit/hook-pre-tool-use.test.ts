@@ -61,3 +61,27 @@ describe("pre-tool-use decide", () => {
     expect(r).toEqual({});
   });
 });
+
+import { classifyPrompt } from "../../scripts/hook-user-prompt.ts";
+
+describe("classifyPrompt", () => {
+  it("approves on plan approved", () => {
+    expect(classifyPrompt("plan approved", false).kind).toBe("approve");
+  });
+
+  it("approves on 計画承認", () => {
+    expect(classifyPrompt("計画承認", false).kind).toBe("approve");
+  });
+
+  it("denies implement without marker", () => {
+    expect(classifyPrompt("実装してください", false).kind).toBe("deny");
+  });
+
+  it("allows implement when marker present", () => {
+    expect(classifyPrompt("実装してください", true).kind).toBe("allow");
+  });
+
+  it("allows plain question", () => {
+    expect(classifyPrompt("How is the weather?", false).kind).toBe("allow");
+  });
+});
